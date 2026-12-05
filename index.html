@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RoadGuard | Injury Prediction</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
+
+    <style>
+        /* ACTIVE NAVIGATION HIGHLIGHT */
+
+        .topbar nav a {
+            color: #91a3ad;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .topbar nav a:hover {
+            color: #ffffff;
+            background: #1b2b38;
+        }
+
+        .topbar nav a.active {
+            color: #35d49a;
+            background: rgba(53, 212, 154, 0.12);
+            border: 1px solid rgba(53, 212, 154, 0.3);
+            font-weight: 700;
+        }
+
+        @media (max-width: 700px) {
+            .topbar {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .topbar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+                width: 100%;
+            }
+
+            .topbar nav a {
+                padding: 8px 10px;
+                font-size: 13px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION -->
+
+    <header class="topbar">
+
+        <div class="brand">
+            <span class="brand-icon">RG</span>
+            <span>ROADGUARD</span>
+        </div>
+
+        <nav class="main-navigation">
+            <a href="/" class="active">Prediction</a>
+            <a href="/stakeholder/login.html?role=inspector">Inspector</a>
+            <a href="/stakeholder/login.html?role=ghmc_admin">GHMC Monitor</a>
+        </nav>
+
+    </header>
+
+
+    <main class="page-container">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div>
+                <p class="eyebrow">ROAD SAFETY INTELLIGENCE</p>
+
+                <h1>
+                    Accident Injury Severity
+                    <span>Prediction</span>
+                </h1>
+
+                <p class="hero-description">
+                    Analyze accident conditions and estimate injury severity
+                    using machine learning.
+                </p>
+            </div>
+
+            <div class="hero-icon">
+                <span>🛡️</span>
+            </div>
+
+        </section>
+
+
+        <!-- PREDICTION SECTION -->
+
+        <section class="layout">
+
+            <!-- INPUT FORM -->
+
+            <div class="panel form-panel">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">PREDICTION INPUT</p>
+                        <h2>Accident Details</h2>
+                    </div>
+
+                    <span class="step-label">12 FEATURES</span>
+                </div>
+
+
+                <form id="predictionForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="Time">
+                                Accident Time <span class="optional">(Optional)</span>
+                            </label>
+
+                            <input type="time" id="Time" name="Time">
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="Day_of_week">
+                                Day of Week <span class="optional">(Optional)</span>
+                            </label>
+
+                            <select id="Day_of_week" name="Day_of_week">
+                                <option value="">Select day (Optional)</option>
+                                <option>Monday</option>
+                                <option>Tuesday</option>
+                                <option>Wednesday</option>
+                                <option>Thursday</option>
+                                <option>Friday</option>
+                                <option>Saturday</option>
+                                <option>Sunday</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="Age_band_of_driver">
+                                Driver Age Band <span class="optional">(Optional)</span>
+                            </label>
+
+                            <select id="Age_band_of_driver" name="Age_band_of_driver">
+                                <option value="">Select age band (Optional)</option>
+                                <option>Under 18</option>
+                                <option>18-30</option>
+                                <option>31-50</option>
+                                <option>Over 51</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="Sex_of_driver">
+                                Driver Gender <span class="optional">(Optional)</span>
+                            </label>
+
+                            <select id="Sex_of_driver" name="Sex_of_driver">
+                                <option value="">Select gender (Optional)</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Unknown</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="Driving_experience">
+                                Driving Experience <span class="optional">(Optional)</span>
+                            </label>
+
+                            <select id="Driving_experience" name="Driving_experience">
+                                <option value="">Select experience (Optional)</option>
+                                <option>No Licence</option>
+                                <option>Below 1yr</option>
+                                <option>1-2yr</option>
+                                <option>2-5yr</option>
+                                <option>5-10yr</option>
+                                <option>Above 10yr</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="Type_of_vehicle">
+                                Vehicle Type <span class="required">*</span>
+                            </label>
+
+                            <select id="Type_of_vehicle" name="Type_of_vehicle" required>
+                                <option value="">Select vehicle</option>
+                                <option>Automobile</option>
+                                <option>Motorcycle</option>
+                                <option>Public Vehicle</option>
+                                <option>Pick up</option>
+                                <option>Stationwagen</option>
+                                <option>Taxi</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="Area_accident_occured">
+                                Accident Area <span class="required">*</span>
+                            </label>
+
+                            <select id="Area_accident_occured" name="Area_accident_occured" required>
+                                <option value="">Select area</option>
+                                <option>Residential areas</option>
+                                <option>Office areas</option>
+                                <option>Industrial areas</option>
+                                <option>School areas</option>
+                                <option>Market areas</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="Types_of_Junction">
+                                Junction Type <span class="required">*</span>
+                            </label>
+
+                            <select id="Types_of_Junction" name="Types_of_Junction" required>
+                                <option value="">Select junction</option>
+                                <option>No junction</option>
+                                <option>Y Shape</option>
+                                <option>T Shape</option>
+                                <option>Crossing</option>
+                                <option>Roundabout</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="Road_surface_type">
+                                Road Surface Type <span class="required">*</span>
+                            </label>
+
+                            <select id="Road_surface_type" name="Road_surface_type" required>
+                                <option value="">Select surface type</option>
+                                <option>Asphalt roads</option>
+                                <option>Earth roads</option>
+                                <option>Gravel roads</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="Road_surface_conditions">
+                                Road Surface Condition <span class="required">*</span>
+                            </label>
+
+                            <select id="Road_surface_conditions" name="Road_surface_conditions" required>
+                                <option value="">Select condition</option>
+                                <option>Dry</option>
+                                <option>Wet or damp</option>
+                                <option>Snow</option>
+                                <option>Flood over 3cm. deep</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="Light_conditions">
+                                Lighting Condition <span class="required">*</span>
+                            </label>
+
+                            <select id="Light_conditions" name="Light_conditions" required>
+                                <option value="">Select lighting</option>
+                                <option>Daylight</option>
+                                <option>Darkness - lights lit</option>
+                                <option>Darkness - lights unlit</option>
+                                <option>Darkness - no lighting</option>
+                                <option>Darkness - lights not working</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="Weather_conditions">
+                                Weather Condition <span class="required">*</span>
+                            </label>
+
+                            <select id="Weather_conditions" name="Weather_conditions" required>
+                                <option value="">Select weather</option>
+                                <option>Normal</option>
+                                <option>Raining</option>
+                                <option>Raining and Windy</option>
+                                <option>Cloudy</option>
+                                <option>Fog or mist</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" id="predictButton" class="predict-btn">
+                        <span>Analyze Accident</span>
+                        <span>→</span>
+                    </button>
+
+                    <p id="formMessage" class="form-message"></p>
+
+                </form>
+
+
+                <p class="field-note">
+                    <span class="required">*</span> Mandatory fields.
+                    <span class="optional">(Optional)</span>
+                    Accident time, day, age, gender and driving experience can be skipped.
+                </p>
+
+            </div>
+
+
+            <!-- RESULT PANEL -->
+
+          <!-- RESULT PANEL -->
+
+            <div class="panel result-panel">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">MACHINE LEARNING OUTPUT</p>
+                        <h2>Prediction Result</h2>
+                    </div>
+
+                    <span class="live-label">● LIVE</span>
+                </div>
+
+
+                <div id="resultEmpty" class="result-empty">
+                    <p>Fill out the accident details and click Analyze Accident to see the prediction.</p>
+                </div>
+
+                <div id="resultBox" class="result-box" hidden>
+
+                    <p class="result-caption">PREDICTED SEVERITY</p>
+
+                    <h2 id="predictionText">-</h2>
+
+                    <div id="probabilities" class="probabilities"></div>
+
+                    <div class="current-chart">
+
+                        <p class="chart-label">SEVERITY PROBABILITY</p>
+
+                        <div class="chart-container">
+                            <canvas id="currentPredictionChart"></canvas>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        <!-- MYSQL ANALYTICS -->
+
+        <section class="analytics-section">
+
+            <div class="analytics-heading">
+
+                <div>
+                    <p class="eyebrow">MYSQL DATA ANALYSIS</p>
+
+                    <h2>Prediction Analytics</h2>
+
+                    <p>
+                        Historical accident predictions stored in MySQL.
+                    </p>
+                </div>
+
+                <button id="refreshAnalytics" class="refresh-btn">
+                    ↻ Refresh Analytics
+                </button>
+
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+
+            <div class="analytics-stats">
+
+                <div class="stat-card">
+                    <p>Total Predictions</p>
+                    <h3 id="totalPredictions">0</h3>
+                    <span>Recorded predictions</span>
+                </div>
+
+                <div class="stat-card slight-card">
+                    <p>Slight Injuries</p>
+                    <h3 id="slightCount">0</h3>
+                    <span>Predicted slight severity</span>
+                </div>
+
+                <div class="stat-card serious-card">
+                    <p>Serious Injuries</p>
+                    <h3 id="seriousCount">0</h3>
+                    <span>Predicted serious severity</span>
+                </div>
+
+            </div>
+
+
+            <!-- CHARTS -->
+
+            <div class="analytics-grid">
+
+                <div class="chart-panel">
+
+                    <div class="chart-heading">
+                        <h3>Severity Distribution</h3>
+                        <span>All predictions</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="severityChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <div class="chart-panel">
+
+                    <div class="chart-heading">
+                        <h3>Weather Conditions</h3>
+                        <span>Accident records</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="weatherChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <div class="chart-panel">
+
+                    <div class="chart-heading">
+                        <h3>Lighting Conditions</h3>
+                        <span>Accident records</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="lightingChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <div class="chart-panel">
+
+                    <div class="chart-heading">
+                        <h3>Road Surface Conditions</h3>
+                        <span>Accident records</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="surfaceChart"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <p id="analyticsMessage" class="analytics-note">
+                Loading prediction records...
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>ROADGUARD | Road Safety Intelligence System</p>
+
+        <span>Machine Learning Based Injury Severity Analysis</span>
+
+    </footer>
+
+</body>
+</html>
