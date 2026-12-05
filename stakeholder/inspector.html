@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>RoadGuard | Field Inspector</title>
+
+    <link rel="stylesheet" href="inspector.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="main-header">
+
+        <b class="brand">
+            ROAD<span>GUARD</span>
+        </b>
+
+      
+<nav class="main-navigation">
+    <a href="/">Prediction</a>
+    <a href="/stakeholder/inspector.html" class="active">Inspector</a>
+    <a href="/stakeholder/login.html?role=ghmc_admin">GHMC Monitor</a>
+</nav>
+ 
+
+        <small>STAKEHOLDER PORTAL</small>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <!-- INTRO SECTION -->
+
+        <section class="intro">
+
+            <p>STAKEHOLDER • ROAD GUARD INSPECTOR</p>
+
+            <h1>
+                Road condition
+                <br>
+                <span>inspection log</span>
+            </h1>
+
+            <p>
+                Record road hazards, visibility issues,
+                and corrective actions for follow-up.
+            </p>
+
+        </section>
+
+
+        <!-- DASHBOARD GRID -->
+
+        <div class="grid">
+
+
+            <!-- NEW INSPECTION FORM -->
+
+            <section class="card">
+
+                <h2>New inspection</h2>
+
+                <form id="inspectionForm">
+
+                    <label>
+                        Inspector name
+                        <span class="optional-label">(Optional)</span>
+
+                        <input
+                            type="text"
+                            name="inspector_name"
+                            placeholder="Enter inspector name"
+                        >
+                    </label>
+
+
+                    <label>
+                        Location
+                        <span class="required-mark">*</span>
+
+                        <input
+                            type="text"
+                            name="location"
+                            placeholder="Road / junction / area"
+                            required
+                        >
+                    </label>
+
+
+                    <label>
+                        Road condition
+                        <span class="required-mark">*</span>
+
+                        <select name="road_condition" required>
+
+                            <option value="" disabled selected>
+                                Select road condition
+                            </option>
+
+                            <option value="Good">Good</option>
+                            <option value="Cracked">Cracked</option>
+                            <option value="Potholes">Potholes</option>
+                            <option value="Uneven">Uneven</option>
+                            <option value="Waterlogged">Waterlogged</option>
+                            <option value="Under maintenance">Under maintenance</option>
+
+                        </select>
+                    </label>
+
+
+                    <label>
+                        Lighting condition
+                        <span class="required-mark">*</span>
+
+                        <select name="lighting_condition" required>
+
+                            <option value="" disabled selected>
+                                Select lighting condition
+                            </option>
+
+                            <option value="Adequate">Adequate</option>
+                            <option value="Insufficient">Insufficient</option>
+                            <option value="Non-functional lights">Non-functional lights</option>
+                            <option value="No street lighting">No street lighting</option>
+
+                        </select>
+                    </label>
+
+
+                    <label>
+                        Weather condition
+                        <span class="required-mark">*</span>
+
+                        <select name="weather_condition" required>
+
+                            <option value="" disabled selected>
+                                Select weather condition
+                            </option>
+
+                            <option value="Normal">Normal</option>
+                            <option value="Rain">Rain</option>
+                            <option value="Fog">Fog</option>
+                            <option value="Windy">Windy</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+                    </label>
+
+
+                    <label>
+                        Issue type
+                        <span class="required-mark">*</span>
+
+                        <select name="issue_type" required>
+
+                            <option value="" disabled selected>
+                                Select issue type
+                            </option>
+
+                            <option value="Pothole">Pothole</option>
+                            <option value="Damaged road surface">Damaged road surface</option>
+                            <option value="Missing signboard">Missing signboard</option>
+                            <option value="Broken streetlight">Broken streetlight</option>
+                            <option value="Waterlogging">Waterlogging</option>
+                            <option value="Unsafe junction">Unsafe junction</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+                    </label>
+
+
+                    <label>
+                        Risk severity
+                        <span class="required-mark">*</span>
+
+                        <select name="severity" required>
+
+                            <option value="" disabled selected>
+                                Select risk severity
+                            </option>
+
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
+
+                        </select>
+                    </label>
+
+
+                    <label>
+                        Action taken
+                        <span class="optional-label">(Optional)</span>
+
+                        <input
+                            type="text"
+                            name="action_taken"
+                            placeholder="Barricade placed / team informed"
+                        >
+                    </label>
+
+
+                    <label>
+                        Notes
+                        <span class="optional-label">(Optional)</span>
+
+                        <textarea
+                            name="notes"
+                            rows="4"
+                            placeholder="Enter additional inspection details..."
+                        ></textarea>
+                    </label>
+
+
+                    <button type="submit" id="saveInspection">
+                        Save inspection
+                    </button>
+
+
+                    <p id="status" role="status"></p>
+
+                </form>
+
+            </section>
+
+
+            <!-- RECENT INSPECTIONS -->
+
+            <section class="card">
+
+                <div class="listhead">
+
+                    <h2>Recent inspections</h2>
+
+                    <button type="button" id="refresh">
+                        Refresh
+                    </button>
+
+                </div>
+
+                <div id="records">
+
+                    <p>Loading inspections...</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- TASKS AWAITING VERIFICATION -->
+
+            <section class="card">
+
+                <div class="listhead">
+
+                    <h2>Tasks Awaiting Verification</h2>
+
+                    <button type="button" id="refreshTasks">
+                        Refresh Tasks
+                    </button>
+
+                </div>
+
+                <p>
+                    Review completed department work and verify
+                    or reopen tasks after inspection.
+                </p>
+
+                <div id="verificationTasks">
+
+                    <p>Loading verification tasks...</p>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="inspector.js"></script>
+
+</body>
+
+</html>

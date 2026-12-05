@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RoadGuard | Secure Login</title>
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <!-- NAVIGATION -->
+            <nav class="main-navigation">
+                <a href="/">Prediction</a>
+
+                <a href="/stakeholder/login.html?role=inspector">
+                    Inspector
+                </a>
+
+                <a href="/stakeholder/login.html?role=ghmc_admin">
+                    GHMC Monitor
+                </a>
+            </nav>
+
+
+            <!-- LOGIN HEADING -->
+            <h1>ROAD<span>GUARD</span></h1>
+
+            <p class="subtitle" id="loginHeading">
+                Secure Portal Login
+            </p>
+
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm">
+
+                <div class="input-group">
+
+                    <label for="user_id">User ID</label>
+
+                    <input
+                        type="text"
+                        id="user_id"
+                        placeholder="Enter your ID"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit" id="loginButton">
+                    LOGIN
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+
+            <p class="footer-text">
+                RoadGuard Accident & Road Monitoring System
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script src="login.js"></script>
+
+</body>
+</html>

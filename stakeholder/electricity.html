@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadGuard | Electricity Department</title>
+    <link rel="stylesheet" href="department.css">
+    <script src="department.js" defer></script>
+</head>
+<body data-department="electricity">
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="brand"><span>🛡️</span> RoadGuard</div>
+            <p class="sidebar-label">DEPARTMENT PORTAL</p>
+            <h2 class="sidebar-title">Electricity Department</h2>
+            <nav>
+                <a href="#overview" class="nav-link active">Overview</a>
+                <a href="#tasks" class="nav-link">Assigned Tasks</a>
+                <a href="#notifications" class="nav-link">Notifications</a>
+            </nav>
+            <div class="sidebar-footer">RoadGuard Monitoring System</div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">DEPARTMENT DASHBOARD</p>
+                    <h1>Electrical Department</h1>
+                    <p class="subtitle">Manage streetlight failures and electrical maintenance assignments.</p>
+                </div>
+                <a href="ghmc.html" class="back-button">← Back to GHMC</a>
+            </header>
+
+            <section id="overview">
+                <div class="section-heading">
+                    <h2>Department Overview</h2>
+                    <p>Current status of your assigned tasks.</p>
+                </div>
+                <div class="stats-grid">
+                    <article class="stat-card"><span>📋</span><p>Total Tasks</p><h2 id="totalTasks">0</h2></article>
+                    <article class="stat-card"><span>⏳</span><p>Pending Tasks</p><h2 id="pendingTasks">0</h2></article>
+                    <article class="stat-card"><span>🔧</span><p>In Progress</p><h2 id="progressTasks">0</h2></article>
+                    <article class="stat-card"><span>✅</span><p>Completed Tasks</p><h2 id="completedTasks">0</h2></article>
+                </div>
+            </section>
+
+            <section id="tasks" class="content-panel">
+                <div class="section-heading">
+                    <h2>Assigned Tasks</h2>
+                    <p>Review assignments and update electrical maintenance progress.</p>
+                </div>
+                <div class="filter-row">
+                    <input type="search" id="taskSearch" placeholder="Search by task ID or location">
+                    <select id="statusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Accepted">Accepted</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Rejected">Rejected</option>
+                        <option value="Reopened">Reopened</option>
+                        <option value="Verified">Verified</option>
+                    </select>
+                    <select id="taskSort">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                    </select>
+                    <button id="refreshButton" class="refresh-button" type="button">↻ Refresh</button>
+                </div>
+                <p id="taskResultCount" class="task-result-count">Loading tasks...</p>
+                <div id="taskList" class="task-list">
+                    <p class="empty-message">Loading tasks...</p>
+                </div>
+                <div id="taskPagination" class="task-pagination"></div>
+            </section>
+
+            <section id="notifications" class="content-panel">
+                <div class="section-heading">
+                    <h2>Recent Notifications</h2>
+                    <p>Latest changes to department assignments.</p>
+                </div>
+                <div id="notificationList" class="notification-list">
+                    <p class="empty-message">Loading notifications...</p>
+                </div>
+            </section>
+
+            <footer>© 2026 RoadGuard | Electricity Department</footer>
+        </main>
+    </div>
+</body>
+</html>

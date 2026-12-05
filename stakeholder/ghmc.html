@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RoadGuard | GHMC Monitoring</title>
+
+    <link rel="stylesheet" href="ghmc.css">
+    <script src="ghmc.js" defer></script>
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION -->
+
+    <header class="main-topbar">
+
+        <div class="top-brand">
+            <span class="brand-icon">🛡</span>
+            <span>ROADGUARD</span>
+        </div>
+
+        
+<nav class="main-navigation">
+    <a href="/">Prediction</a>
+    <a href="/stakeholder/login.html?role=inspector">Inspector</a>
+    <a href="/stakeholder/ghmc.html" class="active">GHMC Monitor</a>
+</nav>
+
+
+        <small class="topbar-label">STAKEHOLDER PORTAL</small>
+
+    </header>
+
+
+    <div class="dashboard">
+
+        <!-- LEFT SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <span class="brand-icon">🛡</span>
+                <span>RoadGuard</span>
+            </div>
+
+            <div class="sidebar-heading">
+                ADMINISTRATION
+            </div>
+
+            <h2 class="sidebar-title">GHMC Monitoring</h2>
+
+            <nav class="sidebar-nav">
+
+                <a href="#overview" class="nav-link active">Overview</a>
+
+                <a href="#departments" class="nav-link">Departments</a>
+
+                <a href="#tasks" class="nav-link">All Tasks</a>
+
+                <a href="#notifications" class="nav-link">Notifications</a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                Central Monitoring Authority
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOP HEADER -->
+
+            <header class="top-header">
+
+                <div>
+                    <p class="eyebrow">ROADGUARD ADMINISTRATION</p>
+
+                    <h1>GHMC Monitoring Dashboard</h1>
+
+                    <p class="page-description">
+                        Monitor road infrastructure maintenance and departmental activities.
+                    </p>
+                </div>
+
+                <div class="admin-profile">
+
+                    <div class="admin-icon">🏢</div>
+
+                    <div>
+                        <h3>GHMC Authority</h3>
+                        <p>Administrator</p>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- OVERVIEW -->
+
+            <section id="overview" class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>System Overview</h2>
+                    <p>Overall maintenance task statistics</p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📋</div>
+                        <p>Total Tasks</p>
+                        <h2 id="totalTasks">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <p>Pending Tasks</p>
+                        <h2 id="pendingTasks">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🔧</div>
+                        <p>Work In Progress</p>
+                        <h2 id="progressTasks">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <p>Completed Tasks</p>
+                        <h2 id="completedTasks">0</h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DEPARTMENT PERFORMANCE -->
+
+            <section id="departments" class="content-panel">
+
+                <div class="section-heading">
+                    <h2>Department Performance</h2>
+                    <p>Task distribution across the three departments</p>
+                </div>
+
+                <div class="department-grid">
+
+                    <article class="department-card">
+
+                        <div class="department-icon electrical-icon">⚡</div>
+
+                        <h3>Electrical Department</h3>
+
+                        <p>Streetlights, electric poles and electrical hazards</p>
+
+                        <div class="department-count" id="electricalCount">0</div>
+
+                        <a href="/stakeholder/electricity.html" class="department-link">
+                            Open Department →
+                        </a>
+
+                    </article>
+
+
+                    <article class="department-card">
+
+                        <div class="department-icon drainage-icon">💧</div>
+
+                        <h3>Drainage Department</h3>
+
+                        <p>Blocked drains, waterlogging and drainage covers</p>
+
+                        <div class="department-count" id="drainageCount">0</div>
+
+                        <a href="/stakeholder/drainage.html" class="department-link">
+                            Open Department →
+                        </a>
+
+                    </article>
+
+
+                    <article class="department-card">
+
+                        <div class="department-icon road-icon">🛣️</div>
+
+                        <h3>Road Maintenance & Repair</h3>
+
+                        <p>Potholes, road cracks and damaged surfaces</p>
+
+                        <div class="department-count" id="roadCount">0</div>
+
+                        <a href="/stakeholder/road.html" class="department-link">
+                            Open Department →
+                        </a>
+
+                    </article>
+
+                </div>
+
+                <div class="unassigned-box">
+                    <span>GHMC Manual Review Tasks</span>
+                    <strong id="unassignedCount">0</strong>
+                </div>
+
+            </section>
+
+
+            <!-- ALL TASKS -->
+
+            <section id="tasks" class="content-panel">
+
+                <div class="section-heading">
+                    <h2>All Department Tasks</h2>
+                    <p>Monitor tasks assigned to every department</p>
+                </div>
+
+                <div class="filter-row">
+
+                    <select id="departmentFilter">
+                        <option value="">All Departments</option>
+                        <option value="road">Road Maintenance</option>
+                        <option value="electricity">Electrical</option>
+                        <option value="drainage">Drainage</option>
+                        <option value="unassigned">Manual Review</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Accepted">Accepted</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Rejected">Rejected</option>
+                        <option value="Reopened">Reopened</option>
+                        <option value="Verified">Verified</option>
+                    </select>
+
+                    <button id="refreshButton" class="refresh-button">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Location</th>
+                                <th>Department</th>
+                                <th>Issue</th>
+                                <th>Severity</th>
+                                <th>Status</th>
+                                <th>Progress</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="taskTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-row">
+                                    Loading tasks...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- NOTIFICATIONS -->
+
+            <section id="notifications" class="content-panel">
+
+                <div class="section-heading">
+                    <h2>Notifications</h2>
+                    <p>Recent department task activity</p>
+                </div>
+
+                <div id="notificationList" class="notification-list">
+                    <p class="empty-message">Loading notifications...</p>
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="page-footer">
+                RoadGuard © 2026 | GHMC Central Monitoring Authority
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

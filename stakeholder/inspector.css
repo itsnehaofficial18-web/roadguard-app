@@ -1,0 +1,960 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ========================================
+   1. GLOBAL SETTINGS
+======================================== */
+
+:root {
+    --bg: #080e14;
+    --panel: #101a23;
+    --panel-light: #14232d;
+    --input: #0b141c;
+
+    --line: #243641;
+    --line-light: #304753;
+
+    --text: #edf5f6;
+    --muted: #91a5ad;
+
+    --mint: #66e6bd;
+    --mint-dark: #193d35;
+
+    --orange: #ffb36b;
+    --red: #ff707c;
+
+    --radius: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 85% 0%,
+            rgba(34, 100, 83, 0.20),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 0% 60%,
+            rgba(25, 65, 90, 0.13),
+            transparent 30%
+        ),
+        var(--bg);
+
+    color: var(--text);
+    font-family: 'Manrope', Arial, sans-serif;
+}
+
+/* ========================================
+   2. HEADER
+======================================== */
+
+header {
+    height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 max(calc((100vw - 1240px) / 2), 5%);
+
+    background: rgba(9, 17, 23, 0.88);
+    border-bottom: 1px solid var(--line);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    backdrop-filter: blur(16px);
+}
+
+header a {
+    color: var(--muted);
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    padding: 11px 15px;
+    border-radius: 8px;
+
+    transition: 0.25s ease;
+}
+
+header a:hover {
+    color: var(--mint);
+    background: rgba(102, 230, 189, 0.07);
+}
+
+header b {
+    color: var(--text);
+
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+header b span {
+    color: var(--mint);
+}
+
+header small {
+    color: var(--muted);
+
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+/* ========================================
+   3. MAIN CONTAINER
+======================================== */
+
+main {
+    width: 100%;
+    max-width: 1240px;
+
+    margin: auto;
+    padding: 55px 28px;
+}
+
+/* ========================================
+   4. INTRO SECTION
+======================================== */
+
+.intro {
+    margin-bottom: 38px;
+    padding: 12px 0 20px;
+}
+
+.intro p:first-child {
+    color: var(--mint);
+
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+
+    letter-spacing: 2px;
+    line-height: 1.6;
+
+    margin-bottom: 17px;
+}
+
+.intro h1 {
+    color: var(--text);
+
+    font-size: clamp(36px, 5vw, 57px);
+    font-weight: 800;
+
+    line-height: 1.12;
+    letter-spacing: -2px;
+
+    margin: 17px 0;
+}
+
+.intro h1 span {
+    color: var(--mint);
+}
+
+.intro p:last-child {
+    max-width: 560px;
+
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ========================================
+   5. DASHBOARD GRID
+======================================== */
+
+.grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.7fr)
+        minmax(280px, 0.85fr);
+
+    align-items: start;
+    gap: 22px;
+}
+
+/* ========================================
+   6. PANEL / CARD DESIGN
+======================================== */
+
+.card {
+    min-width: 0;
+
+    background: linear-gradient(
+        145deg,
+        rgba(20, 34, 44, 0.98),
+        rgba(13, 23, 31, 0.98)
+    );
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+
+    padding: 28px;
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.16);
+
+    transition: border-color 0.25s ease;
+}
+
+.card:hover {
+    border-color: var(--line-light);
+}
+
+.card h2 {
+    color: var(--text);
+
+    font-size: 21px;
+    font-weight: 800;
+
+    margin: 7px 0 25px;
+}
+
+/* ========================================
+   7. INSPECTION FORM ALIGNMENT
+======================================== */
+
+#inspectionForm {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 21px 18px;
+}
+
+#inspectionForm label {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+    color: #bdcbd0;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    min-width: 0;
+}
+
+/* Notes field takes full width */
+
+#inspectionForm label:nth-of-type(9) {
+    grid-column: 1 / -1;
+}
+
+/* ========================================
+   8. INPUTS AND SELECT BOXES
+======================================== */
+
+#inspectionForm input,
+#inspectionForm select,
+#inspectionForm textarea {
+    width: 100%;
+    min-height: 46px;
+
+    padding: 12px 13px;
+
+    background: var(--input);
+
+    border: 1px solid #30434e;
+    border-radius: 9px;
+
+    color: var(--text);
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+
+    outline: none;
+
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+#inspectionForm input:hover,
+#inspectionForm select:hover,
+#inspectionForm textarea:hover {
+    border-color: #4c6975;
+}
+
+#inspectionForm input:focus,
+#inspectionForm select:focus,
+#inspectionForm textarea:focus {
+    border-color: var(--mint);
+
+    background: #101f27;
+
+    box-shadow: 0 0 0 3px rgba(102, 230, 189, 0.08);
+}
+
+#inspectionForm input::placeholder,
+#inspectionForm textarea::placeholder {
+    color: #71858e;
+}
+
+#inspectionForm select {
+    cursor: pointer;
+}
+
+#inspectionForm select option {
+    background: #101a23;
+    color: var(--text);
+}
+
+#inspectionForm textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* ========================================
+   9. SAVE INSPECTION BUTTON
+======================================== */
+
+#saveInspection {
+    grid-column: 1 / -1;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 8px;
+    padding: 16px 19px;
+
+    background: linear-gradient(
+        100deg,
+        #66e6bd,
+        #8aefd0
+    );
+
+    border: none;
+    border-radius: 10px;
+
+    color: #092019;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 25px rgba(102, 230, 189, 0.12);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        opacity 0.25s ease;
+}
+
+#saveInspection:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 30px rgba(102, 230, 189, 0.20);
+}
+
+#saveInspection:active {
+    transform: translateY(0);
+}
+
+#saveInspection:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ========================================
+   10. STATUS MESSAGE
+======================================== */
+
+#status {
+    grid-column: 1 / -1;
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    padding: 0;
+    margin-top: 0;
+}
+
+#status:empty {
+    display: none;
+}
+
+/* ========================================
+   11. RECENT INSPECTIONS HEADER
+======================================== */
+
+.listhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.listhead h2 {
+    margin: 7px 0 0;
+}
+
+/* Refresh button */
+
+#refresh {
+    flex-shrink: 0;
+
+    padding: 10px 16px;
+
+    background: rgba(102, 230, 189, 0.06);
+
+    border: 1px solid #315c50;
+    border-radius: 8px;
+
+    color: var(--mint);
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+#refresh:hover {
+    background: rgba(102, 230, 189, 0.14);
+    border-color: var(--mint);
+}
+
+/* ========================================
+   12. INSPECTION RECORD LIST
+======================================== */
+
+#records {
+    display: grid;
+    gap: 15px;
+
+    min-width: 0;
+}
+
+#records > p {
+    color: var(--muted);
+
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.8;
+
+    padding: 35px 12px;
+}
+
+/* Individual record */
+
+.record {
+    min-width: 0;
+
+    background: linear-gradient(
+        145deg,
+        #14232d,
+        #101a23
+    );
+
+    border: 1px solid var(--line);
+    border-radius: 12px;
+
+    padding: 19px;
+
+    transition:
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.record:hover {
+    border-color: #315c50;
+    transform: translateY(-2px);
+}
+
+.record h3 {
+    color: var(--mint);
+
+    font-size: 15px;
+    font-weight: 800;
+
+    margin-bottom: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+.record p {
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.8;
+
+    margin-top: 7px;
+    overflow-wrap: anywhere;
+}
+
+.record p:nth-of-type(3) {
+    color: var(--orange);
+    font-weight: 700;
+}
+
+/* ========================================
+   13. RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+
+    main {
+        padding: 40px 22px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    header {
+        height: auto;
+        min-height: 70px;
+
+        padding: 16px 18px;
+
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    header b {
+        font-size: 16px;
+    }
+
+    header small {
+        font-size: 9px;
+    }
+
+    main {
+        padding: 35px 15px;
+    }
+
+    .intro {
+        margin-bottom: 25px;
+    }
+
+    .intro h1 {
+        font-size: 36px;
+        letter-spacing: -1px;
+    }
+
+    .card {
+        padding: 20px;
+        border-radius: 13px;
+    }
+
+    .card h2 {
+        font-size: 18px;
+    }
+
+    #inspectionForm {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    #inspectionForm label:nth-of-type(9) {
+        grid-column: auto;
+    }
+
+    #saveInspection,
+    #status {
+        grid-column: auto;
+    }
+
+    .listhead {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #refresh {
+        width: 100%;
+    }
+
+}
+
+/* ========================================
+   14. ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* ========================================
+   INSPECTOR TASK VERIFICATION
+======================================== */
+
+.verification-record {
+    margin-bottom: 18px;
+    padding: 18px;
+    border: 1px solid rgba(53, 212, 154, 0.2);
+    border-radius: 12px;
+    background: rgba(20, 35, 45, 0.65);
+}
+
+.verification-record h3 {
+    color: #35d49a;
+    margin-bottom: 12px;
+}
+
+.verification-record p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.verification-record img {
+    display: block;
+    object-fit: cover;
+}
+
+.verification-notes {
+    box-sizing: border-box;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #40515e;
+    background: #101d27;
+    color: white;
+    font: inherit;
+    resize: vertical;
+}
+
+.verification-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.verification-buttons button {
+    cursor: pointer;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.verification-buttons button:first-child {
+    background: #16a36a;
+    color: white;
+}
+
+.verification-buttons button:last-child {
+    background: #dc4545;
+    color: white;
+}
+
+.verification-buttons button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   TASKS AWAITING VERIFICATION
+======================================== */
+
+#refreshTasks {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    background: rgba(102, 230, 189, 0.06);
+    border: 1px solid #315c50;
+    border-radius: 8px;
+    color: var(--mint);
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#refreshTasks:hover {
+    background: rgba(102, 230, 189, 0.14);
+    border-color: var(--mint);
+}
+
+#verificationTasks {
+    display: grid;
+    gap: 15px;
+    min-width: 0;
+}
+
+#verificationTasks > p {
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.8;
+    padding: 25px 12px;
+}
+
+/* Verification task card */
+
+.verification-record {
+    margin-bottom: 10px;
+    padding: 20px;
+    background: linear-gradient(145deg, #14232d, #101a23);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.verification-record:hover {
+    border-color: #315c50;
+}
+
+.verification-record h3 {
+    color: var(--mint);
+    font-size: 16px;
+    margin-bottom: 13px;
+}
+
+.verification-record p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 7px;
+}
+
+/* Completion photo */
+
+.verification-record img {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-top: 12px;
+}
+
+/* Verification notes */
+
+.verification-notes {
+    width: 100%;
+    min-height: 85px;
+    box-sizing: border-box;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 8px;
+    border: 1px solid #30434e;
+    background: var(--input);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    resize: vertical;
+    outline: none;
+}
+
+.verification-notes:focus {
+    border-color: var(--mint);
+    box-shadow: 0 0 0 3px rgba(102, 230, 189, 0.08);
+}
+
+.verification-notes::placeholder {
+    color: #71858e;
+}
+
+/* Verify and Reopen buttons */
+
+.verification-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.verification-buttons button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.verification-buttons button:first-child {
+    background: var(--mint);
+    color: #092019;
+}
+
+.verification-buttons button:last-child {
+    background: #dc4545;
+    color: white;
+}
+
+.verification-buttons button:hover {
+    transform: translateY(-2px);
+}
+
+.verification-buttons button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    #refreshTasks {
+        width: 100%;
+    }
+
+    .verification-buttons {
+        flex-direction: column;
+    }
+
+    .verification-buttons button {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   VERIFIED TASKS AND REJECTION NOTIFICATIONS
+======================================== */
+
+#verifiedTasks,
+#rejectionNotifications {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+
+#verifiedTasks > p,
+#rejectionNotifications > p {
+    color: var(--muted);
+    padding: 15px;
+}
+
+.verified-record {
+    border-left: 3px solid var(--mint);
+}
+
+.rejection-record {
+    border-left: 3px solid var(--red);
+}
+
+.verified-status {
+    color: var(--mint) !important;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.rejected-status {
+    color: var(--red) !important;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.rejection-reason {
+    color: var(--orange) !important;
+    font-weight: 700;
+}
+
+.notification-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 9px;
+    border-radius: 20px;
+    background: rgba(255, 112, 124, 0.15);
+    border: 1px solid rgba(255, 112, 124, 0.4);
+    color: var(--red);
+    font-weight: 800;
+}
+
+#verifiedTasks img,
+#rejectionNotifications img {
+    max-width: 300px;
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+#verifiedTasksPanel,
+#rejectionNotificationsPanel {
+    min-width: 0;
+}
+/* ACTIVE NAVIGATION LINK */
+.main-navigation a.active {
+    color: var(--mint) !important;
+    background: rgba(102, 230, 189, 0.12) !important;
+    border: 1px solid rgba(102, 230, 189, 0.35);
+    box-shadow: inset 0 0 0 1px rgba(102, 230, 189, 0.08);
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.main-navigation a.active:hover {
+    background: rgba(102, 230, 189, 0.20) !important;
+}
+
+/* ROADGUARD COMMON TOP NAVIGATION */
+
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.main-header .main-navigation {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.main-header .main-navigation a {
+    display: inline-block !important;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+}
+
+.main-header .main-navigation a:hover,
+.main-header .main-navigation a.active {
+    background: #1b2b38;
+    color: #35d49a;
+}
